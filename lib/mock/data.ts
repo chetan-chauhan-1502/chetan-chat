@@ -1,14 +1,13 @@
 // MOCK LAYER — demo data only. Replace with REST / Socket.IO calls (see README).
 import type { ChatRequest, Message, Profile, User } from "../types"
 const ago = (m: number) => new Date(Date.now() - m * 60000).toISOString()
-const img = (n: number) => `https://i.pravatar.cc/150?img=${n}`
-export const ME: Profile = { name: "Chetan Kumar", email: "chetan@example.com", phone: "+91 98765 43210", created: "2026-01-15T00:00:00.000Z", img: img(12) }
-const u = (id: number, name: string, phone: string, online: boolean, i: number, about: string): User =>
-  ({ id, name, email: `${name.split(" ")[0].toLowerCase()}@example.com`, phone, online, img: img(i), about, created: "2026-02-01T00:00:00.000Z" })
+export const ME: Profile = { name: "Chetan Kumar", email: "chetan@example.com", phone: "+91 98765 43210", created: "2026-01-15T00:00:00.000Z", img: "/logo.png" }
+const u = (id: number, name: string, phone: string, online: boolean, about: string): User =>
+  ({ id, name, email: `${name.split(" ")[0].toLowerCase()}@example.com`, phone, online, img: "/logo.png", about, created: "2026-02-01T00:00:00.000Z" })
 export const USERS: User[] = [
-  u(1, "Rahul Sharma", "+91 98200 11111", true, 11, "Product designer · Mumbai"), u(2, "Priya Patel", "+91 98250 22222", true, 47, "Frontend engineer · Ahmedabad"),
-  u(3, "Amit Verma", "+91 98110 33333", false, 15, "Backend developer · Delhi"), u(4, "Neha Singh", "+91 98990 44444", true, 45, "Marketing lead · Pune"),
-  u(5, "Karan Shah", "+91 98791 55555", false, 33, "Startup founder · Surat"), u(6, "Sneha Mehta", "+91 98240 66666", true, 44, "UX researcher · Vadodara"),
+  u(1, "Rahul Sharma", "+91 98200 11111", true, "Product designer · Mumbai"), u(2, "Priya Patel", "+91 98250 22222", true, "Frontend engineer · Ahmedabad"),
+  u(3, "Amit Verma", "+91 98110 33333", false, "Backend developer · Delhi"), u(4, "Neha Singh", "+91 98990 44444", true, "Marketing lead · Pune"),
+  u(5, "Karan Shah", "+91 98791 55555", false, "Startup founder · Surat"), u(6, "Sneha Mehta", "+91 98240 66666", true, "UX researcher · Vadodara"),
 ]
 export const REQUESTS: ChatRequest[] = [
   { userId: 1, dir: "in", status: "accepted" }, { userId: 2, dir: "out", status: "accepted" }, { userId: 3, dir: "in", status: "accepted" },

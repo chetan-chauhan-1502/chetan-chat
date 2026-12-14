@@ -25,7 +25,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [typing, setTyping] = useState<Record<number, boolean>>({})
   const [newOpen, setNewOpen] = useState(false)
 
-  useEffect(() => { setUser(read("cc_user", null)); setRequests(read("cc_req", REQUESTS)); setMessages(read("cc_msgs", MESSAGES)); setReady(true) }, [])
+  useEffect(() => {
+    const savedUser = read<Profile | null>("cc_user", null)
+    setUser(savedUser ? { ...savedUser, img: ME.img } : null)
+    setRequests(read("cc_req", REQUESTS))
+    setMessages(read("cc_msgs", MESSAGES))
+    setReady(true)
+  }, [])
   useEffect(() => { if (ready) write("cc_msgs", messages) }, [messages, ready])
   useEffect(() => { if (ready) write("cc_req", requests) }, [requests, ready])
 

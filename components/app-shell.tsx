@@ -4,7 +4,6 @@ import { usePathname, useRouter } from "next/navigation"
 import { useEffect, type ElementType, type ReactNode } from "react"
 import { LayoutDashboard, LogOut, MessagesSquare, Plus, Settings as Cog, UserPlus, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
 import { Logo, UserAvatar } from "./brand"
 import { Modal } from "./chat-ui"
 import { USERS } from "@/lib/mock/data"
@@ -53,7 +52,16 @@ function BottomNav() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { ready, user, newOpen, setNewOpen, requests } = useApp(), router = useRouter(), path = usePathname()
   useEffect(() => { if (ready && !user) router.replace("/login") }, [ready, user, router])
-  if (!ready || !user) return <div className="grid h-dvh place-items-center"><Skeleton className="h-12 w-48" /></div>
+  if (!ready || !user) return (
+    <div className="grid h-dvh place-items-center bg-white text-neutral-900">
+      <div className="flex flex-col items-center">
+        <span className="font-serif text-4xl font-medium italic tracking-tight sm:text-5xl">Chetan-chat</span>
+        <div className="mt-10 h-[3px] w-56 overflow-hidden bg-slate-200" role="progressbar" aria-label="Loading Chetan-chat">
+          <div className="brand-loading-progress h-full bg-blue-600" />
+        </div>
+      </div>
+    </div>
+  )
   const inChat = /^\/app\/chats\/\d+/.test(path)
   const contacts = requests.filter((r) => r.status === "accepted").map((r) => USERS.find((u) => u.id === r.userId)!)
   return (

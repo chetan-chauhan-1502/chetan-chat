@@ -1,9 +1,9 @@
-import { MessageCircle } from "lucide-react"
+import Image from "next/image"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export const Logo = ({ small }: { small?: boolean }) => (
   <div className="flex items-center gap-2.5">
-    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white shadow-lg shadow-brand/40"><MessageCircle size={22} /></div>
+    <Image src="/logo.png" alt="Chetan Chat" width={40} height={40} priority className="h-10 w-10 shrink-0 rounded-xl object-cover shadow-lg shadow-brand/40" />
     {!small && <div className="leading-tight"><b className="block tracking-wide">CHETAN CHAT</b><span className="text-[10px] text-muted-foreground">Connect. Chat. Communicate.</span></div>}
   </div>
 )
