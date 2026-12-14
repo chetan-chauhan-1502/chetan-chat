@@ -1,0 +1,19 @@
+node_modules
+.next
+next-env.d.ts
+/out
+/build
+coverage
+
+# Local environment files
+.env*
+!.env.example
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
